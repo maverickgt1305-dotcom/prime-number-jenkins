@@ -21,7 +21,7 @@ public class PrimeNumber {
 
         PrimeNumber obj = new PrimeNumber();
 
-        int number = 7;
+        int number = 13;
 
         if (obj.isPrime(number)) {
             System.out.println(number + " is a Prime Number");
