@@ -1,5 +1,5 @@
-
 pipeline {
+
     agent any
 
     stages {
@@ -30,11 +30,21 @@ pipeline {
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Analyzing code using SonarQube'
+
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'Prime Number project build successful!'
+            echo 'Prime Number project build and SonarQube analysis successful!'
         }
 
         failure {
